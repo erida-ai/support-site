@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свържете се с нас | Erida</title>
+<script src="https://www.google.com/recaptcha/api.js?hl=bg" async defer></script>
+<style>
+.erida-support { --c-accent:#1f4fd8; --c-text:#1b1f29; --c-muted:#5b6475; --c-border:#d5dae3; --c-error:#c62828;
+  max-width:640px; margin:40px auto; padding:32px; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--c-text); background:#fff; border:1px solid var(--c-border); border-radius:12px; box-sizing:border-box; }
+.erida-support *, .erida-support *::before, .erida-support *::after { box-sizing:border-box; }
+.erida-support h1 { margin:0 0 8px; font-size:28px; line-height:1.2; }
+.erida-support .es-intro { margin:0 0 24px; color:var(--c-muted); font-size:16px; line-height:1.5; }
+.erida-support .es-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.erida-support .es-field { margin-bottom:16px; }
+.erida-support label { display:block; margin-bottom:6px; font-size:14px; font-weight:600; }
+.erida-support .es-req { color:var(--c-error); }
+.erida-support .es-opt { color:var(--c-muted); font-weight:400; }
+.erida-support input, .erida-support textarea { width:100%; padding:10px 12px; font:inherit; font-size:15px; color:var(--c-text);
+  border:1px solid var(--c-border); border-radius:8px; background:#fff; }
+.erida-support input:focus, .erida-support textarea:focus { outline:none; border-color:var(--c-accent); box-shadow:0 0 0 3px rgba(31,79,216,.15); }
+.erida-support textarea { min-height:140px; resize:vertical; }
+.erida-support .es-captcha { margin:8px 0 4px; }
+.erida-support .es-error { display:none; margin:4px 0 12px; color:var(--c-error); font-size:14px; }
+.erida-support button { margin-top:8px; padding:12px 24px; font:inherit; font-size:16px; font-weight:600; color:#fff;
+  background:var(--c-accent); border:0; border-radius:8px; cursor:pointer; }
+.erida-support button:hover { filter:brightness(1.08); }
+@media (max-width:560px) { .erida-support { padding:20px; margin:16px; } .erida-support .es-row { grid-template-columns:1fr; gap:0; } }
+</style>
+</head>
+<body>
+<div class="erida-support">
+  <h1>Свържете се с нас</h1>
+  <p class="es-intro">Опишете проблема или въпроса си. Наш колега ще се свърже с Вас възможно най-скоро.</p>
+
+  <form action="https://webto.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8&amp;orgId=00DWV00000J1h1b" method="POST" onsubmit="return eridaCheckCaptcha(event)">
+    <input type="hidden" name="captcha_settings" value='{"keyname":"Erida_support","fallback":"true","orgId":"00DWV00000J1h1b","ts":""}'>
+    <input type="hidden" name="orgid" value="00DWV00000J1h1b">
+    <input type="hidden" name="retURL" value="https://support.erida.ai/thank-you/">
+
+    <div class="es-row">
+      <div class="es-field">
+        <label for="name">Име <span class="es-req">*</span></label>
+        <input id="name" name="name" type="text" maxlength="80" required autocomplete="name">
+      </div>
+      <div class="es-field">
+        <label for="email">Имейл <span class="es-req">*</span></label>
+        <input id="email" name="email" type="email" maxlength="80" required autocomplete="email">
+      </div>
+    </div>
+
+    <div class="es-row">
+      <div class="es-field">
+        <label for="company">Фирма / организация <span class="es-req">*</span></label>
+        <input id="company" name="company" type="text" maxlength="80" required autocomplete="organization">
+      </div>
+      <div class="es-field">
+        <label for="phone">Телефон <span class="es-opt">(по избор)</span></label>
+        <input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel">
+      </div>
+    </div>
+
+    <div class="es-field">
+      <label for="subject">Тема <span class="es-req">*</span></label>
+      <input id="subject" name="subject" type="text" maxlength="80" required>
+    </div>
+
+    <div class="es-field">
+      <label for="description">Описание <span class="es-req">*</span></label>
+      <textarea id="description" name="description" required></textarea>
+    </div>
+
+    <div class="es-captcha">
+      <div class="g-recaptcha" data-sitekey="6Le8tkEuAAAAAHKbLeoLHOVlcm5CsddobwSPrm9Z" data-hl="bg"></div>
+    </div>
+    <p class="es-error" id="es-captcha-error">Моля, потвърдете, че не сте робот.</p>
+
+    <button type="submit">Изпрати</button>
+  </form>
+</div>
+
+<script>
+function eridaCaptchaTimestamp() {
+  var el = document.querySelector('.erida-support input[name="captcha_settings"]');
+  if (!el) return;
+  var s = JSON.parse(el.value);
+  s.ts = JSON.stringify(new Date().getTime());
+  el.value = JSON.stringify(s);
+}
+setInterval(eridaCaptchaTimestamp, 500);
+
+function eridaCheckCaptcha(e) {
+  var err = document.getElementById('es-captcha-error');
+  var ok = typeof grecaptcha !== 'undefined' && grecaptcha.getResponse().length > 0;
+  if (!ok) {
+    if (e) e.preventDefault();
+    err.style.display = 'block';
+    return false;
+  }
+  err.style.display = 'none';
+  return true;
+}
+</script>
+</body>
+</html>
