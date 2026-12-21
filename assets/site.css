@@ -1,0 +1,105 @@
+/* Стил на support.erida.ai, по образ на erida.ai */
+:root{--bg:#f7f8fb;--surface:#fff;--ink:#0a1f44;--ink-2:#1a2238;--muted:#5a6478;--line:#e4e8f0;--line-strong:#ccd3e0;
+  --navy:#012b5b;--cyan:#5de0e6;--blue:#38b6ff;--blue-deep:#004aad;--error:#d93025;
+  --font-sans:"Open Sans",-apple-system,"Helvetica Neue",Arial,sans-serif;--font-head:"Google Sans","Open Sans",sans-serif;}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--ink-2);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+
+/* Header */
+.site-header{position:absolute;top:0;left:0;right:0;z-index:10}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:88px}
+.logo img{height:44px;width:auto;display:block}
+.nav{display:flex;gap:28px}
+.nav a{color:var(--line);text-decoration:none;font-size:15px}
+.nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border:1px solid transparent;border-radius:999px;font:700 14px/1.3 var(--font-sans);
+  text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-ghost{color:var(--cyan);border-color:var(--cyan);background:transparent}
+.btn-primary{background:var(--navy);color:#fff;box-shadow:0 1px 2px #0a1f440f}
+.btn-blue{background:var(--blue-deep);color:#fff;box-shadow:0 8px 24px -8px #004aad80}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translateX(3px)}
+
+/* Hero */
+.hero{position:relative;background:var(--ink-2) url(/assets/hero.webp) no-repeat right bottom/contain;padding:150px 0 110px;color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1a2238 0%,#1a2238 45%,#1a223800 75%)}
+.hero .wrap{position:relative}
+.hero h1{margin:0 0 16px;font:500 52px/1.1 var(--font-head);color:var(--blue)}
+.hero .sub{margin:0 0 20px;font:500 26px/1.3 var(--font-head);color:var(--cyan)}
+.hero .lede{max-width:520px;margin:0;font-size:17px;font-weight:300;line-height:1.5;color:#fff}
+
+/* Card */
+.main{padding:64px 0 80px}
+.card{display:grid;grid-template-columns:1fr 1.15fr;background:var(--surface);border-radius:48px;box-shadow:0 24px 64px -16px #0a1f442e,0 4px 16px #0a1f4414;overflow:hidden}
+.card-left{background:linear-gradient(135deg,#000 0%,var(--navy) 55%,var(--blue-deep) 100%);color:#fff;display:flex;flex-direction:column}
+.card-left img{display:block;width:100%;height:240px;object-fit:cover}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:32px}
+.item-title{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--line-strong)}
+.item-desc{font-size:16px;color:var(--line)}
+.item-desc a{color:var(--line)}
+.steps{padding:0 32px 36px}
+.steps-title{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--line-strong);margin-bottom:12px}
+.steps ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-left:40px;margin-bottom:14px;font-size:15px;color:var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;border:1px solid var(--cyan);color:var(--cyan);
+  font:600 13px/24px var(--font-head);text-align:center}
+.card-right{padding:40px 44px}
+.form-title{margin:0 0 6px;font:500 32px/1.2 var(--font-head);color:var(--blue-deep)}
+.form-intro{margin:0 0 24px;color:var(--muted);font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+.field label{display:block;margin-bottom:6px;font-size:14px;font-weight:600;color:var(--ink)}
+.req{color:var(--error)}
+.opt{color:var(--muted);font-weight:400}
+.field input,.field textarea{width:100%;padding:11px 14px;font:inherit;font-size:15px;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:12px;transition:border-color .2s,box-shadow .2s}
+.field input::placeholder,.field textarea::placeholder{color:#9aa3b5}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #38b6ff33}
+.field textarea{min-height:150px;resize:vertical}
+.captcha{margin:4px 0}
+.error{display:none;margin:4px 0 8px;color:var(--error);font-size:14px}
+.submit{margin-top:12px}
+.note{margin:14px 0 0;font-size:13px;color:var(--muted)}
+
+/* Thank you */
+.thanks{text-align:center;padding:56px 40px}
+.check{width:64px;height:64px;margin:0 auto 20px;border-radius:50%;background:linear-gradient(135deg,#3ec3e0,#1a5fb4);color:#fff;font-size:32px;line-height:64px}
+.thanks h2{margin:0 0 12px;font:500 32px/1.2 var(--font-head);color:var(--blue-deep)}
+.thanks p{margin:0 auto 12px;max-width:520px;color:var(--muted)}
+.thanks .actions{margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* Footer */
+.site-footer{background:var(--navy);color:var(--line);padding:48px 0 24px;font-size:14px}
+.footer-content{display:flex;gap:32px;flex-wrap:wrap}
+.footer-brand{flex-basis:25%}
+.footer-brand img{height:54px;width:auto}
+.footer-nav{flex-basis:40%;display:flex;gap:48px}
+.footer-nav a{display:block;text-decoration:none;margin-bottom:6px;color:var(--line)}
+.footer-nav a:hover{color:#fff}
+.footer-contact{flex:1}
+.footer-contact a{color:#fff}
+.footer-contact div{margin-bottom:4px}
+.footer-links a{color:var(--cyan);margin-right:14px;font-size:13px}
+.footer-rights{margin-top:32px;padding-top:20px;border-top:1px solid var(--blue);font-size:12px;color:var(--blue)}
+
+@media (max-width:960px){
+  .nav{display:none}
+  .card{grid-template-columns:1fr}
+  .hero h1{font-size:40px}.hero .sub{font-size:21px}
+  .hero{background-size:cover;padding:130px 0 80px}
+  .hero::before{background:#1a2238cc}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  .site-header .btn{display:none}
+  .hero h1{font-size:34px}
+  .card{border-radius:24px}
+  .card-right{padding:28px 20px}
+  .row,.details{grid-template-columns:1fr;gap:0}
+  .details{gap:16px;padding:24px 20px}
+  .steps{padding:0 20px 28px}
+  .footer-brand,.footer-nav{flex-basis:100%}
+}

@@ -3,28 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Благодарим Ви! | Erida</title>
-<style>
-.erida-support { --c-accent:#1f4fd8; --c-text:#1b1f29; --c-muted:#5b6475; --c-border:#d5dae3;
-  max-width:640px; margin:40px auto; padding:40px 32px; text-align:center; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  color:var(--c-text); background:#fff; border:1px solid var(--c-border); border-radius:12px; box-sizing:border-box; }
-.erida-support .es-check { width:56px; height:56px; margin:0 auto 16px; border-radius:50%; background:#e6f4ea; color:#1e7e34;
-  font-size:30px; line-height:56px; }
-.erida-support h1 { margin:0 0 12px; font-size:28px; }
-.erida-support p { margin:0 0 12px; color:var(--c-muted); font-size:16px; line-height:1.5; }
-.erida-support a { color:var(--c-accent); }
-.erida-support .es-btn { display:inline-block; margin-top:12px; padding:12px 24px; color:#fff; background:var(--c-accent);
-  border-radius:8px; text-decoration:none; font-weight:600; }
-@media (max-width:560px) { .erida-support { padding:24px 20px; margin:16px; } }
-</style>
+<link rel="icon" type="image/png" href="/assets/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="shortcut icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#002f54">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=Open+Sans:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<title>Благодарим Ви! | Erida EMEA</title>
+<meta name="robots" content="noindex">
 </head>
 <body>
-<div class="erida-support">
-  <div class="es-check" aria-hidden="true">&#10003;</div>
-  <h1>Благодарим Ви!</h1>
-  <p>Получихме запитването Ви. Ще се свържем с Вас възможно най-скоро.</p>
-  <p>Ако искате да добавите нещо, пишете ни на <a href="mailto:support@erida.ai">support@erida.ai</a>.</p>
-  <a class="es-btn" href="https://erida.ai">Към erida.ai</a>
-</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="https://erida.ai/" aria-label="Erida"><img src="/assets/erida-logo.png" alt="Erida"></a>
+    <nav class="nav">
+      <a href="https://erida.ai/">Начало</a>
+      <a href="https://erida.ai/products">Продукти и услуги</a>
+      <a href="https://erida.ai/projects">Проекти</a>
+      <a href="https://erida.ai/trainings">Обучения</a>
+      <a href="https://erida.ai/about">За нас</a>
+    </nav>
+    <a class="btn btn-ghost" href="https://erida.ai/contact">Контакт <span class="arr">&rarr;</span></a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Поддръжка</h1>
+    <p class="sub">Запитването е изпратено</p>
+  </div>
+</section>
+
+<main class="main">
+  <div class="wrap">
+    <div class="card" style="grid-template-columns:1fr">
+      <div class="thanks">
+        <div class="check" aria-hidden="true">&#10003;</div>
+        <h2>Благодарим Ви!</h2>
+        <p>Получихме запитването Ви и ще се свържем с Вас до 24 часа в работни дни.</p>
+        <p>Ако искате да добавите нещо, пишете ни на <a href="mailto:support@erida.ai">support@erida.ai</a>.</p>
+        <div class="actions">
+          <a class="btn btn-blue" href="https://erida.ai/">Към erida.ai <span class="arr">&rarr;</span></a>
+          <a class="btn btn-primary" href="/">Ново запитване</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-content">
+      <div class="footer-brand"><a href="https://erida.ai/"><img src="/assets/erida-logo.png" alt="Erida"></a></div>
+      <div class="footer-nav">
+        <div>
+          <a href="https://erida.ai/">Начало</a>
+          <a href="https://erida.ai/products">Продукти</a>
+          <a href="https://erida.ai/projects">Проекти</a>
+          <a href="https://erida.ai/privacy">Политика за поверителност</a>
+        </div>
+        <div>
+          <a href="https://erida.ai/trainings">Обучения</a>
+          <a href="https://erida.ai/about">За нас</a>
+          <a href="https://erida.ai/contact">Контакт</a>
+          <a href="/">Поддръжка</a>
+        </div>
+      </div>
+      <div class="footer-contact">
+        <div><a href="tel:+359879130260">+359 879 13 0260</a></div>
+        <div><a href="mailto:support@erida.ai">support@erida.ai</a></div>
+        <div>София 1505<br>ул. "Каймакчалан" 28</div>
+        <div class="footer-links"><a href="https://erida.ai/">Erida.ai</a><a href="https://cct.bg/">CCT.bg</a></div>
+      </div>
+    </div>
+    <div class="footer-rights">&copy; Erida EMEA 2026</div>
+  </div>
+</footer>
 </body>
 </html>
