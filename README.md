@@ -1,15 +1,8 @@
-# support.erida.ai
+# support-site
 
-Страница за поддръжка с формата за тикети (Salesforce Web-to-Case, org `00DWV00000J1h1b`), в стила на erida.ai.
+support.erida.ai вече само пренасочва към https://erida.ai/support. Формата за тикети е в основния сайт.
 
-| Файл | Адрес |
-|---|---|
-| `index.html` | https://support.erida.ai/ |
-| `thank-you/index.html` | https://support.erida.ai/thank-you/ |
-| `assets/site.css` | общ стил (цветове и шрифтове като на erida.ai) |
-| `assets/` | лого, favicon и снимки, копирани от erida.ai |
-
-- Хостинг: GitHub Pages от това публично repo (Deploy from a branch: `main`, `/ (root)`). Всяка промяна на `main` се публикува автоматично, затова промените първо се правят в отделен клон.
-- DNS (GoDaddy, erida.ai): `CNAME support → erida-ai.github.io`. HTTPS е включен.
-- reCAPTCHA ключ `Erida_support`. Полетата и скритите полета на формата не бива да се променят, иначе тикетите спират да влизат.
-- Тикетите влизат в Erida prod като Case с Origin = Web. Тестов тикет от формата се изтрива след теста.
+- `index.html` и `404.html` водят към `/support`, а `thank-you/` към `/support/thank-you` (за форми, отворени преди преместването).
+- Публикува се с GitHub Pages от `main`: всяка промяна в `main` излиза веднага на живо.
+- Не спирайте GitHub Pages и не махайте `CNAME`, докато DNS записът `support → erida-ai.github.io` съществува. Иначе друг може да заеме поддомейна.
+- Старата страница с формата е в историята на хранилището.
